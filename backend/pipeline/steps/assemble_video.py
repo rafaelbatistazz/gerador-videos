@@ -59,10 +59,12 @@ def run(scenes: list[dict], style: dict, job_dir: Path, log: Callable[[str], Non
         audio_list = job_dir / "audio_list.txt"
         audio_list.write_text("\n".join(f"file '{p}'" for p in audio_paths))
         merged_audio = str(job_dir / "merged_audio.mp3")
-        subprocess.run([
+        audio_concat_result = subprocess.run([
             "ffmpeg", "-y", "-f", "concat", "-safe", "0",
             "-i", str(audio_list), "-c", "copy", merged_audio
-        ], check=True, capture_output=True, timeout=300)
+        ], capture_output=True, text=True, timeout=300)
+        if audio_concat_result.returncode != 0:
+            raise RuntimeError(f"FFMPEG concat áudio falhou:\n{audio_concat_result.stderr[-500:]}")
 
         final_path = str(job_dir / "final.mp4")
         cmd = merge_audio_video(raw_video, merged_audio, final_path)
