@@ -1,0 +1,20 @@
+{
+  "id": "filosofia",
+  "display_name": "Filosofia",
+  "description": "Reflexões filosóficas profundas com estética cinematográfica.",
+  "aspect_ratio": "16:9",
+  "duration_target_seconds": 360,
+  "scene_count": 6,
+  "scene_duration_seconds": 60,
+  "ai_provider": "openai",
+  "script_prompt_template": "Você é um filósofo contemporâneo. Crie uma reflexão filosófica profunda e acessível sobre: '{topic}'. Divida em {scene_count} partes. Para cada parte: narration (texto reflexivo e poético), visual_prompt (prompt para cena abstrata e filosófica). Responda em JSON.",
+  "tts_voice_id": "VR6AewLTigWG4xSOukaG",
+  "tts_model": "eleven_multilingual_v2",
+  "kling_prompt_suffix": "philosophical aesthetic, moody lighting, abstract visuals, cinematic 4K",
+  "kling_timeout_seconds": 180,
+  "ffmpeg_filters": ["eq=saturation=0.7:contrast=1.1"],
+  "background_music": null,
+  "upload_title_template": "{title} | Filosofia",
+  "upload_tags": ["filosofia", "reflexao", "pensamento"],
+  "estimated_cost_usd": 1.60
+}

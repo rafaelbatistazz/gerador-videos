@@ -1,0 +1,20 @@
+{
+  "id": "historia",
+  "display_name": "Histórias Reddit",
+  "description": "Histórias estilo Reddit narradas em formato vertical para Shorts.",
+  "aspect_ratio": "9:16",
+  "duration_target_seconds": 75,
+  "scene_count": 3,
+  "scene_duration_seconds": 25,
+  "ai_provider": "openai",
+  "script_prompt_template": "Você é um narrador de histórias virais do Reddit. Crie uma história envolvente no estilo Reddit sobre: '{topic}'. Divida em {scene_count} partes: introdução, desenvolvimento e conclusão surpreendente. Para cada parte: narration (texto rápido e envolvente, estilo Reddit), visual_prompt (prompt para cena que ilustra a história). Responda em JSON.",
+  "tts_voice_id": "pNInz6obpgDQGcFmaJgB",
+  "tts_model": "eleven_multilingual_v2",
+  "kling_prompt_suffix": "cinematic storytelling, dramatic moment, vertical format 9:16, 4K",
+  "kling_timeout_seconds": 180,
+  "ffmpeg_filters": [],
+  "background_music": null,
+  "upload_title_template": "{title} | Reddit Stories",
+  "upload_tags": ["reddit", "stories", "historia", "shorts"],
+  "estimated_cost_usd": 0.55
+}

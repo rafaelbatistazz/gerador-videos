@@ -1,0 +1,20 @@
+{
+  "id": "horror",
+  "display_name": "Horror Stories",
+  "description": "Narração de histórias de terror com cenas animadas. Ideal para canais de terror.",
+  "aspect_ratio": "16:9",
+  "duration_target_seconds": 600,
+  "scene_count": 8,
+  "scene_duration_seconds": 8,
+  "ai_provider": "openai",
+  "script_prompt_template": "Você é um roteirista de histórias de terror. Crie uma história de terror assustadora sobre o tema: '{topic}'. Divida em {scene_count} cenas numeradas, cada uma com aproximadamente {scene_duration_seconds} segundos de narração. Para cada cena, forneça: narration (texto para TTS), visual_prompt (prompt em inglês para geração de vídeo IA). Responda em JSON.",
+  "tts_voice_id": "Fahco4VZzobUeiPqni1S",
+  "tts_model": "eleven_multilingual_v2",
+  "kling_prompt_suffix": "cinematic horror style, dark atmosphere, dramatic lighting, 4K",
+  "kling_timeout_seconds": 180,
+  "ffmpeg_filters": ["eq=brightness=-0.05:contrast=1.15:saturation=0.8"],
+  "background_music": null,
+  "upload_title_template": "{title} | Horror Stories",
+  "upload_tags": ["horror", "stories", "terror", "animation", "scary"],
+  "estimated_cost_usd": 2.80
+}

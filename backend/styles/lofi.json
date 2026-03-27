@@ -1,0 +1,20 @@
+{
+  "id": "lofi",
+  "display_name": "Lofi / Meditação",
+  "description": "⚠️ ALTO CUSTO — Vídeo lofi longo com visuais relaxantes. Recomendado apenas se tiver créditos Kling suficientes.",
+  "aspect_ratio": "16:9",
+  "duration_target_seconds": 3600,
+  "scene_count": 6,
+  "scene_duration_seconds": 10,
+  "ai_provider": "openai",
+  "script_prompt_template": "Você é um criador de conteúdo de meditação e relaxamento. Crie um script curto e tranquilo para vídeo lofi sobre: '{topic}'. Apenas {scene_count} cenas visuais sem narração, apenas prompts visuais. Para cada cena: narration (deixar vazio ''), visual_prompt (prompt para cena relaxante e bonita). Responda em JSON.",
+  "tts_voice_id": null,
+  "tts_model": null,
+  "kling_prompt_suffix": "lofi aesthetic, cozy atmosphere, warm colors, relaxing, anime style",
+  "kling_timeout_seconds": 180,
+  "ffmpeg_filters": ["eq=saturation=0.9:brightness=0.02"],
+  "background_music": null,
+  "upload_title_template": "{title} | Lofi Music",
+  "upload_tags": ["lofi", "meditacao", "relaxamento", "musica"],
+  "estimated_cost_usd": 8.00
+}

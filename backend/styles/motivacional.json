@@ -1,0 +1,20 @@
+{
+  "id": "motivacional",
+  "display_name": "Motivacional Short",
+  "description": "Vídeo curto motivacional para Shorts/Reels. Impacto máximo em 60 segundos.",
+  "aspect_ratio": "9:16",
+  "duration_target_seconds": 60,
+  "scene_count": 3,
+  "scene_duration_seconds": 20,
+  "ai_provider": "openai",
+  "script_prompt_template": "Você é um criador de conteúdo motivacional. Crie um script motivacional impactante sobre: '{topic}'. Divida em {scene_count} cenas de {scene_duration_seconds} segundos cada. Para cada cena: narration (texto direto e poderoso), visual_prompt (prompt em inglês para vídeo épico e cinematográfico). Responda em JSON.",
+  "tts_voice_id": "pNInz6obpgDQGcFmaJgB",
+  "tts_model": "eleven_multilingual_v2",
+  "kling_prompt_suffix": "epic cinematic shot, golden hour lighting, motivational aesthetic, 4K vertical",
+  "kling_timeout_seconds": 180,
+  "ffmpeg_filters": ["eq=brightness=0.05:contrast=1.1:saturation=1.2"],
+  "background_music": null,
+  "upload_title_template": "{title} | Motivação",
+  "upload_tags": ["motivacao", "shorts", "inspiracao", "sucesso"],
+  "estimated_cost_usd": 0.45
+}

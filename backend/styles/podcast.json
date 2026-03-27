@@ -1,0 +1,20 @@
+{
+  "id": "podcast",
+  "display_name": "Podcast",
+  "description": "Vídeo estilo podcast com personagem AI narrador.",
+  "aspect_ratio": "16:9",
+  "duration_target_seconds": 420,
+  "scene_count": 6,
+  "scene_duration_seconds": 70,
+  "ai_provider": "openai",
+  "script_prompt_template": "Você é um host de podcast carismático. Crie um episódio de podcast envolvente sobre: '{topic}'. Divida em {scene_count} segmentos. Para cada segmento: narration (fala natural do host), visual_prompt (prompt para cena do host falando com fundo temático). Responda em JSON.",
+  "tts_voice_id": "TxGEqnHWrfWFTfGW9XjX",
+  "tts_model": "eleven_multilingual_v2",
+  "kling_prompt_suffix": "podcast studio setup, professional lighting, talking head, 4K",
+  "kling_timeout_seconds": 180,
+  "ffmpeg_filters": [],
+  "background_music": null,
+  "upload_title_template": "{title} | Podcast",
+  "upload_tags": ["podcast", "entretenimento"],
+  "estimated_cost_usd": 1.80
+}

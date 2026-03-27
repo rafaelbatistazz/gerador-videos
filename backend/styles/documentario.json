@@ -1,0 +1,20 @@
+{
+  "id": "documentario",
+  "display_name": "Documentário",
+  "description": "Documentário longo e aprofundado sobre qualquer tema.",
+  "aspect_ratio": "16:9",
+  "duration_target_seconds": 720,
+  "scene_count": 10,
+  "scene_duration_seconds": 72,
+  "ai_provider": "openai",
+  "script_prompt_template": "Você é um diretor de documentários premiado. Crie um documentário informativo e envolvente sobre: '{topic}'. Divida em {scene_count} cenas. Para cada cena: narration (narração informativa e cativante), visual_prompt (prompt para cena documental). Responda em JSON.",
+  "tts_voice_id": "ErXwobaYiN019PkySvjV",
+  "tts_model": "eleven_multilingual_v2",
+  "kling_prompt_suffix": "documentary style, informative visuals, cinematic 4K, professional",
+  "kling_timeout_seconds": 180,
+  "ffmpeg_filters": [],
+  "background_music": null,
+  "upload_title_template": "{title} | Documentário",
+  "upload_tags": ["documentario", "educativo", "historia"],
+  "estimated_cost_usd": 4.30
+}
