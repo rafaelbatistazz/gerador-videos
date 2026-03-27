@@ -12,7 +12,7 @@ def load_all_styles() -> list[dict]:
     for path in sorted(STYLES_DIR.glob("*.json")):
         with open(path) as f:
             styles.append(json.load(f))
-    return styles
+    return list(styles)
 
 def get_style(style_id: str) -> Optional[dict]:
     for s in load_all_styles():
