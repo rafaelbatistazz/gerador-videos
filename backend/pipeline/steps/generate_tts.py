@@ -1,5 +1,4 @@
 import httpx
-import os
 from pathlib import Path
 from typing import Callable
 from backend.config import get_settings
