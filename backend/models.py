@@ -28,7 +28,7 @@ class Job(Base):
 class JobLog(Base):
     __tablename__ = "job_logs"
     id = Column(Integer, primary_key=True, autoincrement=True)
-    job_id = Column(String, ForeignKey("jobs.id"), nullable=False)
+    job_id = Column(String, ForeignKey("jobs.id"), nullable=False, index=True)
     step = Column(String, nullable=True)
     message = Column(Text, nullable=False)
     level = Column(String, default="info")
@@ -38,7 +38,7 @@ class JobLog(Base):
 class JobArtifact(Base):
     __tablename__ = "job_artifacts"
     id = Column(Integer, primary_key=True, autoincrement=True)
-    job_id = Column(String, ForeignKey("jobs.id"), nullable=False)
+    job_id = Column(String, ForeignKey("jobs.id"), nullable=False, index=True)
     step = Column(String, nullable=False)
     type = Column(String, nullable=False)
     path = Column(String, nullable=False)
@@ -49,5 +49,5 @@ class Credential(Base):
     __tablename__ = "credentials"
     key = Column(String, primary_key=True)
     value = Column(Text, nullable=True)
-    status = Column(String, default="missing")
+    status = Column(String, default="missing", nullable=False, server_default="missing")
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
