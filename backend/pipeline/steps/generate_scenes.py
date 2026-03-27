@@ -25,7 +25,7 @@ def scene_video_filename(scene_index: int) -> str:
     return f"scene_{scene_index:02d}.mp4"
 
 
-def poll_kling_job(task_id: str, api_key: str, timeout_seconds: float = 180, poll_interval: float = 10) -> str:
+def poll_kling_job(task_id: str, timeout_seconds: float = 180, poll_interval: float = 10) -> str:
     """Polls Kling until task is done. Returns video URL."""
     settings = get_settings()
     token = _kling_jwt_token(settings.kling_access_key, settings.kling_secret_key)
@@ -47,7 +47,7 @@ def poll_kling_job(task_id: str, api_key: str, timeout_seconds: float = 180, pol
     raise TimeoutError(f"Kling timeout após {timeout_seconds}s para task {task_id}")
 
 
-def submit_kling_job(prompt: str, duration: int, aspect_ratio: str, api_key: str) -> str:
+def submit_kling_job(prompt: str, duration: int, aspect_ratio: str) -> str:
     """Submits a Kling text2video job. Returns task_id."""
     settings = get_settings()
     token = _kling_jwt_token(settings.kling_access_key, settings.kling_secret_key)
@@ -68,8 +68,6 @@ def submit_kling_job(prompt: str, duration: int, aspect_ratio: str, api_key: str
 
 
 def run(scenes: list[dict], style: dict, job_dir: Path, log: Callable[[str], None]) -> list[dict]:
-    settings = get_settings()
-    api_key = settings.kling_api_key
     aspect_ratio = style.get("aspect_ratio", "16:9")
     scene_duration = style.get("scene_duration_seconds", 8)
     suffix = style.get("kling_prompt_suffix", "")
@@ -78,9 +76,9 @@ def run(scenes: list[dict], style: dict, job_dir: Path, log: Callable[[str], Non
     for i, scene in enumerate(scenes, start=1):
         log(f"Enviando cena {i}/{len(scenes)} para Kling...")
         prompt = build_kling_prompt(scene.get("visual_prompt", "cinematic scene"), suffix)
-        task_id = submit_kling_job(prompt, scene_duration, aspect_ratio, api_key)
+        task_id = submit_kling_job(prompt, scene_duration, aspect_ratio)
         log(f"Cena {i}: task_id={task_id}, aguardando...")
-        video_url = poll_kling_job(task_id, api_key, timeout_seconds=timeout)
+        video_url = poll_kling_job(task_id, timeout_seconds=timeout)
         log(f"Cena {i}: Kling concluído, baixando vídeo...")
 
         filename = scene_video_filename(i)
