@@ -1,10 +1,12 @@
 import json
 import logging
 from typing import Callable
-from openai import OpenAI
+import google.generativeai as genai
 from backend.config import get_settings
 
 logger = logging.getLogger(__name__)
+
+GEMINI_MODEL = "gemini-3.1-pro-preview"
 
 
 def build_prompt(template: str, topic: str, scene_count: int, scene_duration_seconds: int) -> str:
@@ -37,18 +39,18 @@ def run(style: dict, topic: str, log: Callable[[str], None]) -> list[dict]:
         scene_count=style["scene_count"],
         scene_duration_seconds=style["scene_duration_seconds"],
     )
-    log("Gerando roteiro com OpenAI...")
-    client = OpenAI(api_key=settings.openai_api_key)
-    response = client.chat.completions.create(
-        model="gpt-4o",
-        messages=[
-            {"role": "system", "content": "Responda sempre em JSON válido com a chave 'scenes'."},
-            {"role": "user", "content": prompt},
-        ],
-        response_format={"type": "json_object"},
-        temperature=0.8,
+    log(f"Gerando roteiro com Gemini ({GEMINI_MODEL})...")
+    genai.configure(api_key=settings.gemini_api_key)
+    model = genai.GenerativeModel(
+        model_name=GEMINI_MODEL,
+        generation_config=genai.types.GenerationConfig(
+            temperature=0.8,
+            response_mime_type="application/json",
+        ),
+        system_instruction="Responda sempre em JSON válido com a chave 'scenes'.",
     )
-    raw = json.loads(response.choices[0].message.content)
+    response = model.generate_content(prompt)
+    raw = json.loads(response.text)
     scenes = parse_script_output(raw)
     log(f"Roteiro gerado: {len(scenes)} cenas")
     return scenes
